@@ -1,0 +1,84 @@
+{
+  "examCode": "ssc-sub",
+  "subjectId": "ga-polity",
+  "mockId": "ga-polity-test-1",
+  "label": "Indian Polity",
+  "duration": 20,
+  "questions": [
+    {
+      "id": "gp-q1",
+      "text": "Which article of the Indian Constitution provides for the Vice-President?",
+      "textHi": "भारतीय संविधान का कौन सा अनुच्छेद उपराष्ट्रपति के लिए प्रावधान करता है?",
+      "hasBilingual": true,
+      "options": [
+        { "key": "A", "text": "Article 63", "hi": "अनुच्छेद 63" },
+        { "key": "B", "text": "Article 64", "hi": "अनुच्छेद 64" },
+        {key": "C", "text": "Article 65", "hi": "अनुच्छेद 65" },
+        { "key": "D", "text": "Article 66", "hi": "अनुच्छेद 66" }
+      ],
+      "correctOption": "A",
+      "marks": 2,
+      "negativeMarks": 0.5
+    },
+    {
+      "id": "gp-q2",
+      "text": "The President of India is elected by:",
+      "textHi": "भारत के राष्ट्रपति का चुनाव किसके द्वारा किया जाता है:",
+      "hasBilingual": true,
+      "options": [
+        { "key": "A", "text": "Direct election by the people", "hi": "जनता द्वारा प्रत्यक्ष चुनाव" },
+        { "key": "B", "text": "Electoral College consisting of elected members of Parliament and State Legislatures", "hi": "निर्वाचित सांसदों और राज्य विधानसभा के सदस्यों की निर्वाचक मंडल" },
+        { "key": "C", "text": "Parliament alone", "hi": "केवल संसद" },
+        { "key": "D", "text": "Supreme Court judges", "hi": "सुप्रीम कोर्ट के न्यायाधीश" }
+      ],
+      "correctOption": "B",
+      "marks": 2,
+      "negativeMarks": 0.5
+    },
+    {
+      "id": "gp-q3",
+      "text": "Which schedule of the Constitution contains the list of official languages?",
+      "textHi": "संविधान का कौन सा अनुसूची आधिकारिक भाषाओं की सूची रखती है?",
+      "hasBilingual": true,
+      "options": [
+        { "key": "A", "text": "Eighth Schedule", "hi": "आठवीं अनुसूची" },
+        { "key": "B", "text": "Ninth Schedule", "hi": "नवीं अनुसूची" },
+        { "key": "C", "text": "Seventh Schedule", "hi": "सातवीं अनुसूची" },
+        { "key": "D", "text": "Tenth Schedule", "hi": "दसवीं अनुसूची" }
+      ],
+      "correctOption": "A",
+      "marks": 2,
+      "negativeMarks": 0.5
+    },
+    {
+      "id": "gp-q4",
+      "text": "Dr. B.R. Ambedkar is known as the architect of the Indian Constitution. He was the Chairman of:",
+      "textHi": "डॉ. बी.आर. अंबेडकर भारतीय संविधान के शिल्पकार के रूप में जाने जाते हैं। वे किसके अध्यक्ष थे:",
+      "hasBilingual": true,
+      "options": [
+        { "key": "A", "text": "Drafting Committee", "hi": "ड्राफ्टिंग समिति" },
+        { "key": "B", "text": "Advisory Committee", "hi": "सलाहकार समिति" },
+        { "key": "C", "text": "Finance Committee", "hi": "वित्त समिति" },
+        { "key": "D", "text": "Rules Committee", "hi": "नियम समिति" }
+      ],
+      "correctOption": "A",
+      "marks": 2,
+      "negativeMarks": 0.5
+    },
+    {
+      "id": "gp-q5",
+      "text": "The concept of 'Basic Structure' of the Constitution was evolved by the Supreme Court in which case?",
+      "textHi": "संविधान की 'मूल संरचना' की अवधारणा सर्वोच्च न्यायालय द्वारा किस मामले में विकसित की गई थी?",
+      "hasBilingual": true,
+      "options": [
+        { "key": "A", "text": "Kesavananda Bharati case (1973)", "hi": "केशवानंद भारती मामला (1973)" },
+        { "key": "B", "text": "Minerva Mills case (1980)", "hi": "मिनर्वा मिल्स मामला (1980)" },
+        { "key": "C", "text": "Golaknath case (1967)", "hi": "गोलकनाथ मामला (1967)" },
+        { "key": "D", "text": "Maneka Gandhi case (1978)", "hi": "मेनका गांधी मामला (1978)" }
+      ],
+      "correctOption": "A",
+      "marks": 2,
+      "negativeMarks": 0.5
+    }
+  ]
+}

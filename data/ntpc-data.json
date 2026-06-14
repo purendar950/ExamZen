@@ -1,0 +1,44 @@
+{
+  "exam": "RRB NTPC",
+  "examCode": "ntpc",
+  "fullName": "Railway Recruitment Board Non-Technical Popular Categories",
+  "tiers": [
+    {
+      "id": "1ststage",
+      "label": "1st Stage Computer Based Test (CBT)",
+      "description": "Objective Multiple Choice — General Awareness, Mathematics, General Intelligence & Reasoning",
+      "duration": 90,
+      "questions": 100,
+      "maxScore": 100,
+      "negativeMarking": 0.33,
+      "sections": [
+        { "id": "ga", "label": "General Awareness", "questions": 40, "icon": "globe" },
+        { "id": "math", "label": "Mathematics", "questions": 30, "icon": "calculator" },
+        { "id": "reasoning", "label": "General Intelligence & Reasoning", "questions": 30, "icon": "brain" }
+      ]
+    },
+    {
+      "id": "2ndstage",
+      "label": "2nd Stage Computer Based Test (CBT)",
+      "description": "Objective Multiple Choice — Same three sections but higher difficulty",
+      "duration": 90,
+      "questions": 120,
+      "maxScore": 120,
+      "negativeMarking": 0.33,
+      "sections": [
+        { "id": "ga", "label": "General Awareness", "questions": 50, "icon": "globe" },
+        { "id": "math", "label": "Mathematics", "questions": 35, "icon": "calculator" },
+        { "id": "reasoning", "label": "General Intelligence & Reasoning", "questions": 35, "icon": "brain" }
+      ]
+    }
+  ],
+  "years": [
+    { "year": 2025, "shifts": 2, "mocks": 12, "premium": false },
+    { "year": 2024, "shifts": 2, "mocks": 12, "premium": false },
+    { "year": 2022, "shifts": 2, "mocks": 0, "premium": true }
+  ],
+  "totalMocks": 24,
+  "isPremium": false,
+  "lastUpdated": "2025-06-05",
+  "tagline": "Graduate & undergraduate posts across Indian Railways — 90 minutes, 100 questions."
+}

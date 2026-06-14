@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Analysis — ExamZen</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/analysis.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="ExamZen home">
+        <div class="brand-logo" aria-hidden="true">E</div>
+        <div class="brand-text"><span>ExamZen</span></div>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="/#exams" class="nav-link" role="menuitem">Exams</a>
+        <a href="/#features" class="nav-link" role="menuitem">Features</a>
+        <a href="/pricing.html" class="nav-link" role="menuitem">Pricing</a>
+      </div>
+      <div class="nav-actions" data-nav-actions>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="/login.html" class="btn btn-ghost btn-sm">Log in</a>
+        <a href="/login.html?signup=1" class="btn btn-primary btn-sm">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LOADING -->
+  <div class="analysis-shell" id="loadingState">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:var(--space-16);color:var(--text-muted)">
+      <div class="quiz-loading-spinner" style="width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--brand-primary);border-radius:50%;animation:spin 0.8s linear infinite"></div>
+      <p>Loading your analysis…</p>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  </div>
+
+  <!-- ANALYSIS CONTENT -->
+  <div class="analysis-shell" id="analysisContent" style="display:none">
+
+    <!-- Back + title -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6);flex-wrap:wrap;gap:var(--space-3)">
+      <div>
+        <a href="#" id="backLink" class="back-link" style="margin-bottom:var(--space-3)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </a>
+        <h1 style="font-size:1.5rem">Test Analysis</h1>
+        <p id="mockTitle" style="color:var(--text-muted);font-size:0.9375rem;margin-top:4px">—</p>
+      </div>
+      <div style="display:flex;gap:var(--space-3)">
+        <a href="#" id="retakeBtn" class="btn btn-secondary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+          Retake this test
+        </a>
+        <a href="#" id="moreTestsBtn" class="btn btn-primary btn-sm">More mocks</a>
+      </div>
+    </div>
+
+    <!-- Score hero -->
+    <div id="scoreHero"></div>
+
+    <!-- Section breakdown -->
+    <div class="analysis-card">
+      <div class="analysis-card-header">
+        <div class="analysis-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Section-wise Performance
+        </div>
+      </div>
+      <div class="analysis-card-body" id="sectionBreakdown"></div>
+    </div>
+
+    <!-- Question review -->
+    <div class="analysis-card">
+      <div class="analysis-card-header">
+        <div class="analysis-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Question Review
+        </div>
+      </div>
+      <div class="analysis-card-body">
+        <!-- Review filter tabs -->
+        <div class="review-tabs" role="tablist">
+          <button class="review-tab active" data-filter="all" role="tab">All (0)</button>
+          <button class="review-tab" data-filter="correct" role="tab">Correct (0)</button>
+          <button class="review-tab" data-filter="wrong" role="tab">Wrong (0)</button>
+          <button class="review-tab" data-filter="skipped" role="tab">Skipped (0)</button>
+        </div>
+        <div id="questionReview"></div>
+      </div>
+    </div>
+
+    <!-- Attempt history -->
+    <div class="analysis-card">
+      <div class="analysis-card-header">
+        <div class="analysis-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Previous Attempts
+        </div>
+        <a href="/dashboard.html" style="font-size:0.875rem;font-weight:500;color:var(--brand-primary)">View all →</a>
+      </div>
+      <div class="analysis-card-body" id="attemptHistory"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner" style="margin-top:var(--space-6)">
+      <h2 style="color:white">Ready for another round?</h2>
+      <p style="opacity:0.9;max-width:500px;margin:0 auto">Practice makes permanent. Every attempt sharpens your speed and accuracy.</p>
+      <div style="display:flex;gap:var(--space-3);justify-content:center;margin-top:var(--space-5);flex-wrap:wrap">
+        <a href="#" id="retryFromAnalysis" class="btn btn-primary btn-lg">Retake this test</a>
+        <a href="/dashboard.html" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:white">Browse all mocks</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/submit.js"></script>
+  <script src="/assets/js/sync.js"></script>
+  <script src="/assets/js/analysis.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const params = new URLSearchParams(location.search);
+    const mockId = params.get('mockId') || '';
+    const examCode = params.get('exam') || 'cgl';
+
+    document.title = `Analysis — ${mockId} — ExamZen`;
+
+    // Wire back / retake / more tests links
+    document.getElementById('backLink').href = `exams/${examCode}/index.html`;
+    document.getElementById('moreTestsBtn').href = `exams/${examCode}/index.html`;
+    document.getElementById('retakeBtn').href = `full-test.html?id=${encodeURIComponent(mockId)}&exam=${examCode}`;
+    document.getElementById('retryFromAnalysis').href = `full-test.html?id=${encodeURIComponent(mockId)}&exam=${examCode}`;
+
+    async function init() {
+      try {
+        const result = await EZ.analysis.load(mockId, examCode);
+
+        document.getElementById('mockTitle').textContent = result.mockId || mockId;
+
+        // Score hero
+        EZ.analysis.renderScoreHero(
+          document.getElementById('scoreHero'),
+          result,
+          examCode
+        );
+
+        // Section breakdown
+        EZ.analysis.renderSectionBreakdown(
+          document.getElementById('sectionBreakdown'),
+          result,
+          examCode
+        );
+
+        // Question review with counts
+        const correct = Object.values(result.answers || {}).filter((picked, i) => {
+          // We need to cross-check with questions — simplified counts
+          return false; // will be set after question load
+        }).length;
+
+        // For now: use the raw counts from the result
+        const allCount = (EZ.analysis.mockData?.sections || [])
+          .flatMap(s => s.questions || [])
+          .length || result.total || 0;
+        const answeredCount = Object.keys(result.answers || {}).length;
+        const correctCount = result.correct || 0;
+        const wrongCount = result.wrong || 0;
+        const skippedCount = allCount - answeredCount;
+
+        // Set tab counts
+        document.querySelectorAll('.review-tab').forEach(tab => {
+          const f = tab.dataset.filter;
+          const count = f === 'all' ? allCount
+                    : f === 'correct' ? correctCount
+                    : f === 'wrong' ? wrongCount
+                    : skippedCount;
+          tab.textContent = tab.textContent.replace(/\(\d+\)/, `(${count})`);
+          if (f === 'all') tab.textContent = `All (${allCount})`;
+          if (f === 'correct') tab.textContent = `Correct (${correctCount})`;
+          if (f === 'wrong') tab.textContent = `Wrong (${wrongCount})`;
+          if (f === 'skipped') tab.textContent = `Skipped (${skippedCount})`;
+        });
+
+        // Render all questions by default
+        EZ.analysis.renderQuestionReview(
+          document.getElementById('questionReview'),
+          result,
+          'all'
+        );
+
+        // Attempt history
+        EZ.analysis.renderHistory(
+          document.getElementById('attemptHistory'),
+          examCode
+        );
+
+        // Review tab switching
+        let currentFilter = 'all';
+        document.querySelectorAll('.review-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.review-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentFilter = tab.dataset.filter;
+            EZ.analysis.renderQuestionReview(
+              document.getElementById('questionReview'),
+              result,
+              currentFilter
+            );
+          });
+        });
+
+        // Reveal content
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('analysisContent').style.display = 'block';
+
+        // Animate score circle
+        setTimeout(() => {
+          const fill = document.querySelector('.score-circle-fill');
+          if (fill) fill.style.strokeDashoffset = fill.style.strokeDashoffset; // trigger reflow
+        }, 100);
+
+      } catch (e) {
+        document.getElementById('loadingState').innerHTML = `
+          <div style="text-align:center;padding:var(--space-12)">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h2 style="margin-top:var(--space-5)">No result found</h2>
+            <p style="color:var(--text-secondary);margin-top:var(--space-3)">${escapeHtml(e.message)}</p>
+            <a href="exams/${examCode}/index.html" class="btn btn-primary" style="margin-top:var(--space-6);display:inline-flex">Browse mocks</a>
+          </div>`;
+        console.error('[analysis] init error:', e);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

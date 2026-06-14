@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Subject-wise Tests — ExamZen</title>
+  <meta name="description" content="Practice by topic across all SSC exams — GA, Math, Reasoning, English." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://examzen.pages.dev/test-subject.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/quiz.css" />
+  <link rel="stylesheet" href="assets/css/subject.css" />
+</head>
+<body>
+
+  <!-- Navbar (minimal for test mode) -->
+  <nav class="navbar" role="navigation" aria-label="Main" id="mainNav">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="ExamZen home">
+        <div class="brand-logo" aria-hidden="true">E</div>
+        <div class="brand-text">
+          <span>ExamZen</span>
+        </div>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="/dashboard.html" class="nav-link">Dashboard</a>
+        <a href="/#exams" class="nav-link">Exams</a>
+        <a href="/#pricing" class="nav-link">Pricing</a>
+      </div>
+      <div class="nav-actions" data-nav-actions>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="/profile.html" class="nav-link">Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== INDEX PAGE ===================== -->
+  <div id="indexPage" style="display:none;">
+    <div class="sub-progress-shell" style="padding-top:96px;">
+
+      <!-- Hero -->
+      <div class="sub-progress-hero">
+        <h1>📚 Subject-wise Practice</h1>
+        <p>Topic-level drills across all SSC exams — identify your weak areas and close the gap.</p>
+        <div class="actions">
+          <a href="/#exams" class="btn">Browse full mocks</a>
+          <a href="/dashboard.html" class="btn btn-ghost">Dashboard</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="sub-progress-stats" data-stats>
+        <div class="sub-stat-card">
+          <span class="v" id="totalSubjects">—</span>
+          <span class="l">Topics</span>
+        </div>
+        <div class="sub-stat-card">
+          <span class="v" id="totalTests">—</span>
+          <span class="l">Total tests</span>
+        </div>
+        <div class="sub-stat-card">
+          <span class="v" id="yourProgress">0%</span>
+          <span class="l">Overall accuracy</span>
+        </div>
+        <div class="sub-stat-card">
+          <span class="v" id="testsTaken">0</span>
+          <span class="l">Tests attempted</span>
+        </div>
+      </div>
+
+      <!-- Category filter -->
+      <div style="margin-bottom:var(--space-5); display:flex; gap:var(--space-3); flex-wrap:wrap;" data-category-filter>
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="ga">General Awareness</button>
+        <button class="filter-btn" data-category="math">Math</button>
+        <button class="filter-btn" data-category="reasoning">Reasoning</button>
+        <button class="filter-btn" data-category="english">English</button>
+      </div>
+
+      <!-- Subject grid -->
+      <div class="sub-subject-grid" id="subjectGrid"></div>
+
+      <!-- Loading -->
+      <div class="sub-loading" id="subjectLoading">
+        <div class="spinner"></div>
+        <p>Loading subjects…</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== TEST PAGE ===================== -->
+  <div id="testPage" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sub-sidebar">
+      <div class="sub-subject-header">
+        <div class="sub-label">Subject-wise</div>
+        <h2 id="subjectTitle">—</h2>
+      </div>
+
+      <div class="sub-subject-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="subProgressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="subProgressAnswered">0/0 answered</span>
+          <span id="subProgressPct">0%</span>
+        </div>
+      </div>
+
+      <div class="sub-timer-wrap">
+        <div class="sub-timer-label">Time remaining</div>
+        <div class="sub-timer-display" id="subTimer">30:00</div>
+        <div class="sub-timer-bar">
+          <div class="sub-timer-bar-fill" id="subTimerBar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="sub-palette">
+        <div class="sub-palette-label">Question palette</div>
+        <div class="sub-palette-grid" id="subPaletteGrid"></div>
+      </div>
+
+      <div class="sub-quick-stats" id="subStats"></div>
+
+      <div class="sub-sidebar-actions">
+        <button class="btn btn-primary" data-submit-btn>
+          Submit test
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="sub-main">
+      <div class="sub-topbar">
+        <div class="sub-topbar-left">
+          <a href="test-subject.html" class="sub-topbar-back" id="backBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to subjects
+          </a>
+          <span class="sub-topbar-title" id="topbarTitle">—</span>
+        </div>
+        <div class="sub-topbar-right">
+          <div class="sub-lang-toggle" id="langToggle">
+            <button class="sub-lang-btn active" data-lang="en">EN</button>
+            <button class="sub-lang-btn" data-lang="hi">HI</button>
+            <button class="sub-lang-btn" data-lang="bilingual">BI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="sub-loading" id="testLoading">
+        <div class="spinner"></div>
+        <p>Loading questions…</p>
+      </div>
+
+      <!-- Question -->
+      <div class="sub-question-wrap" id="testContent" style="display:none;">
+        <div class="sub-question" id="questionWrap"></div>
+      </div>
+
+      <!-- Auth gate -->
+      <div class="sub-gate" id="testGate" style="display:none;">
+        <div class="ico">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h2>Sign in to continue</h2>
+        <p>Practice tests are saved to your profile so you can track progress.</p>
+        <a href="login.html?next=test-subject.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/sync.js"></script>
+  <script src="assets/js/subject.js"></script>
+  <script>
+  (function () {
+    // ==========================================================
+    // URL params: ?id=<subjectId>&exam=ssc-sub
+    // ==========================================================
+    const params = new URLSearchParams(window.location.search);
+    const subjectId = params.get('id');
+    const examCode  = params.get('exam') || 'ssc-sub';
+
+    const indexPage = document.getElementById('indexPage');
+    const testPage  = document.getElementById('testPage');
+    const nav       = document.getElementById('mainNav');
+
+    // ==========================================================
+    // INDEX PAGE — subject listing
+    // ==========================================================
+    if (!subjectId) {
+      indexPage.style.display = '';
+
+      async function loadSubjects() {
+        document.getElementById('subjectLoading').style.display = 'flex';
+
+        try {
+          const res = await fetch('data/ssc-sub-data.json');
+          if (!res.ok) throw new Error('failed');
+          const data = await res.json();
+          const subjects = data.subjects || [];
+
+          document.getElementById('totalSubjects').textContent = subjects.length;
+          document.getElementById('totalTests').textContent = data.totalMocks || subjects.reduce((a, s) => a + (s.tests || 0), 0);
+
+          // Get subject progress
+          let totalAccuracy = 0, testsTaken = 0;
+          subjects.forEach(s => {
+            const p = EZ.subject.getSubjectProgress(s.id);
+            if (p.attempted > 0) {
+              totalAccuracy += p.bestAccuracy;
+              testsTaken += p.attempted;
+            }
+          });
+          document.getElementById('yourProgress').textContent = testsTaken > 0 ? Math.round(totalAccuracy / testsTaken) + '%' : '—';
+          document.getElementById('testsTaken').textContent = testsTaken;
+
+          renderSubjects(subjects);
+        } catch (e) {
+          document.getElementById('subjectGrid').innerHTML =
+            '<div style="text-align:center;padding:40px;color:var(--text-muted);grid-column:1/-1">Failed to load subjects. Please try again.</div>';
+        } finally {
+          document.getElementById('subjectLoading').style.display = 'none';
+        }
+      }
+
+      function getSubjectColor(subjectId) {
+        const map = {
+          'ga-polity': '#4f46e5', 'ga-history': '#f97316', 'ga-geography': '#10b981',
+          'ga-economics': '#f59e0b', 'ga-science': '#0ea5e9', 'ga-current': '#ec4899',
+          'math-arithmetic': '#8b5cf6', 'math-advance': '#06b6d4',
+          'reasoning-verbal': '#f43f5e', 'reasoning-nonverb': '#14b8a6',
+          'english-vocab': '#a855f7', 'english-grammar': '#3b82f6',
+          'english-comprehension': '#f97316', 'english-error': '#ef4444',
+          'english-para': '#22c55e',
+        };
+        return map[subjectId] || '#4f46e5';
+      }
+
+      function getCategory(subjectId) {
+        if (subjectId.startsWith('ga-')) return 'ga';
+        if (subjectId.startsWith('math-')) return 'math';
+        if (subjectId.startsWith('reasoning-')) return 'reasoning';
+        if (subjectId.startsWith('english-')) return 'english';
+        return 'other';
+      }
+
+      function getSubjectIcon(iconName) {
+        const icons = {
+          landmark: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+          book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+          globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+          'trending-up': '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+          flask: '<path d="M10 2v8L4 20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-10V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/>',
+          zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+          calculator: '<rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/><line x1="16" y1="18" x2="16" y2="18.01"/>',
+          function: '<path d="M2 12h5"/><path d="M17 12h5"/><path d="M9 4l-3 8 3 8"/><path d="M15 4l3 8-3 8"/>',
+          'message-square': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+          image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+          type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+          'edit-3': '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+          'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
+          'alert-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+          shuffle: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
+        };
+        return icons[iconName] || icons.book;
+      }
+
+      function renderSubjects(subjects, category = 'all') {
+        const grid = document.getElementById('subjectGrid');
+        const filtered = category === 'all' ? subjects : subjects.filter(s => getCategory(s.id) === category);
+
+        grid.innerHTML = filtered.map(s => {
+          const color = getSubjectColor(s.id);
+          const p = EZ.subject.getSubjectProgress(s.id);
+          const progress = p.attempted > 0 ? Math.min(100, p.attempted * 20) : 0;
+          const iconPath = getSubjectIcon(s.icon);
+          return `
+            <div class="sub-subject-card" style="--sub-color:${color}" data-subject="${s.id}">
+              <div class="sub-subject-card-icon" style="background:${color}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>
+              </div>
+              <h3>${s.label}</h3>
+              <div class="sub-subject-card-meta">
+                <span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  ${s.tests} tests
+                </span>
+                ${p.attempted > 0 ? `<span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  ${p.bestAccuracy}% best
+                </span>` : ''}
+              </div>
+              <div class="sub-subject-progress-mini" data-progress="${s.id}">
+                <div class="sub-subject-progress-mini-fill" style="width:${progress}%; background:${color}"></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('.sub-subject-card').forEach(card => {
+          card.addEventListener('click', () => {
+            window.location.href = `test-subject.html?id=${encodeURIComponent(card.dataset.subject)}&exam=ssc-sub`;
+          });
+        });
+      }
+
+      // Category filter
+      document.querySelectorAll('[data-category]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-category]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          loadSubjects().then(() => renderSubjects(EZ._cachedSubjects || [], btn.dataset.category));
+        });
+      });
+
+      loadSubjects().then(() => {});
+
+      // Store subjects for filter
+      fetch('data/ssc-sub-data.json').then(r => r.json()).then(data => {
+        window.EZ._cachedSubjects = data.subjects || [];
+        renderSubjects(window.EZ._cachedSubjects);
+      }).catch(() => {});
+
+      return;
+    }
+
+    // ==========================================================
+    // TEST PAGE — actual test interface
+    // ==========================================================
+    testPage.style.display = '';
+
+    async function initTest() {
+      document.getElementById('testLoading').style.display = 'flex';
+      document.getElementById('testContent').style.display = 'none';
+
+      // Restore user (optional — tests work without auth)
+      const restore = window.EZ?.auth?.restore;
+      if (typeof restore === 'function') {
+        const user = await restore();
+        if (!user) {
+          document.getElementById('testLoading').style.display = 'none';
+          document.getElementById('testGate').style.display = '';
+          return;
+        }
+      }
+
+      // Hide navbar in test mode (cleaner)
+      if (nav) nav.style.display = 'none';
+
+      try {
+        await EZ.subject.load(examCode, subjectId);
+        const data = EZ.subject.data;
+
+        // Set up header
+        const color = EZ.subject.getColor(subjectId);
+        document.getElementById('subjectTitle').textContent = data.label || subjectId;
+        document.getElementById('topbarTitle').textContent  = data.label || subjectId;
+        document.title = (data.label || subjectId) + ' — ExamZen';
+
+        // Show content
+        document.getElementById('testLoading').style.display = 'none';
+        document.getElementById('testContent').style.display = '';
+        document.getElementById('testGate').style.display = 'none';
+
+        EZ.subject.start();
+
+      } catch (e) {
+        document.getElementById('testLoading').innerHTML = `
+          <div style="text-align:center; padding:40px;">
+            <p style="color:var(--danger); margin-bottom:16px;">Failed to load test: ${e.message}</p>
+            <a href="test-subject.html" class="btn">Back to subjects</a>
+          </div>`;
+      }
+    }
+
+    // Language toggle
+    document.getElementById('langToggle')?.querySelectorAll('.sub-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sub-lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        EZ.subject.setLang(btn.dataset.lang);
+        // H-3 fix: use reRender() (mirrors EZ.quiz) so the bilingual
+        // toggle re-paints the question in the new language.
+        window.EZ.subject.reRender();
+      });
+    });
+
+    // H-2 fix: wire the submit button to the built-in handler so the
+    // result is persisted, subject progress is updated, and analysis.html
+    // gets the data it needs (was previously a no-op redirect).
+    document.querySelector('[data-submit-btn]')?.addEventListener('click', () => {
+      EZ.subject.showSubmit();
+    });
+
+    initTest();
+  })();
+  </script>
+</body>
+</html>

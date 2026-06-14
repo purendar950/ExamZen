@@ -1,0 +1,41 @@
+{
+  "exam": "SSC CPO",
+  "examCode": "cpo",
+  "fullName": "Staff Selection Commission Central Police Organisation SI & ASI Examination",
+  "tiers": [
+    {
+      "id": "tier1",
+      "label": "Tier I (Computer Based)",
+      "description": "Objective Multiple Choice — General Intelligence & Reasoning, General Knowledge, Quantitative Aptitude, English",
+      "duration": 60,
+      "questions": 100,
+      "maxScore": 200,
+      "negativeMarking": 0.25,
+      "sections": [
+        { "id": "reasoning", "label": "General Intelligence & Reasoning", "questions": 25, "icon": "brain" },
+        { "id": "gk", "label": "General Knowledge", "questions": 25, "icon": "globe" },
+        { "id": "quant", "label": "Quantitative Aptitude", "questions": 25, "icon": "calculator" },
+        { "id": "english", "label": "English", "questions": 25, "icon": "book-open" }
+      ]
+    },
+    {
+      "id": "physical",
+      "label": "Physical Endurance Test (PET/PST)",
+      "description": "Physical measurement and endurance test — qualifying in nature",
+      "duration": 0,
+      "questions": 0,
+      "maxScore": 0,
+      "negativeMarking": 0,
+      "sections": []
+    }
+  ],
+  "years": [
+    { "year": 2024, "shifts": 1, "mocks": 4, "premium": false },
+    { "year": 2023, "shifts": 1, "mocks": 4, "premium": false },
+    { "year": 2022, "shifts": 1, "mocks": 0, "premium": true }
+  ],
+  "totalMocks": 8,
+  "isPremium": false,
+  "lastUpdated": "2025-04-20",
+  "tagline": "SI in CAPF, ASI in Delhi Police — 4 sections, 100 questions, 60 minutes."
+}

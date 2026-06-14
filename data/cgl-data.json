@@ -1,0 +1,48 @@
+{
+  "exam": "SSC CGL",
+  "examCode": "cgl",
+  "fullName": "Staff Selection Commission Combined Graduate Level Examination",
+  "tiers": [
+    {
+      "id": "tier1",
+      "label": "Tier I (Computer Based)",
+      "description": "Objective Multiple Choice — General Intelligence & Reasoning, General Awareness, Quantitative Aptitude, English Comprehension",
+      "duration": 60,
+      "questions": 100,
+      "maxScore": 200,
+      "negativeMarking": 0.5,
+      "sections": [
+        { "id": "reasoning", "label": "Reasoning", "questions": 25, "icon": "brain" },
+        { "id": "ga", "label": "General Awareness", "questions": 25, "icon": "globe" },
+        { "id": "quant", "label": "Quantitative Aptitude", "questions": 25, "icon": "calculator" },
+        { "id": "english", "label": "English Comprehension", "questions": 25, "icon": "book-open" }
+      ]
+    },
+    {
+      "id": "tier2",
+      "label": "Tier II (Computer Based)",
+      "description": "Objective Multiple Choice — Quantitative Abilities, English Language & Comprehension, Statistics, General Studies (Finance & Economics)",
+      "duration": 120,
+      "type": "mcq",
+      "questions": 500,
+      "maxScore": 600,
+      "negativeMarking": 1,
+      "sections": [
+        { "id": "quant2", "label": "Quantitative Abilities", "questions": 100, "icon": "calculator" },
+        { "id": "english2", "label": "English Language & Comprehension", "questions": 200, "icon": "book-open" },
+        { "id": "stats", "label": "Statistics", "questions": 100, "icon": "bar-chart" },
+        { "id": "gs", "label": "General Studies (Finance & Economics)", "questions": 100, "icon": "landmark" }
+      ]
+    }
+  ],
+  "years": [
+    { "year": 2025, "shifts": 3, "mocks": 45, "premium": false },
+    { "year": 2024, "shifts": 3, "mocks": 42, "premium": false },
+    { "year": 2023, "shifts": 3, "mocks": 20, "premium": false },
+    { "year": 2022, "shifts": 3, "mocks": 0, "premium": true }
+  ],
+  "totalMocks": 107,
+  "isPremium": false,
+  "lastUpdated": "2025-06-01",
+  "tagline": "India's most popular graduate-level SSC exam — 4 sections, 100 questions, 60 minutes."
+}

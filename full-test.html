@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Mock Test — ExamZen</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/quiz.css" />
+</head>
+<body>
+
+  <!-- Loading state -->
+  <div class="quiz-loading" id="loadingState">
+    <div class="quiz-loading-spinner"></div>
+    <p>Loading mock test…</p>
+  </div>
+
+  <!-- Quiz shell (hidden until loaded) -->
+  <div class="quiz-shell" id="quizShell" style="display:none">
+
+    <!-- Top bar -->
+    <header class="quiz-topbar">
+      <div class="quiz-topbar-left">
+        <a href="#" id="exitBtn" class="quiz-exit-btn" aria-label="Exit test">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Exit
+        </a>
+        <div>
+          <div class="quiz-exam-title" id="examTitle">Loading…</div>
+          <div class="quiz-exam-sub" id="examSub">—</div>
+        </div>
+      </div>
+      <div class="quiz-topbar-right">
+        <!-- Language toggle -->
+        <div class="quiz-lang-toggle" role="group" aria-label="Question language">
+          <button class="quiz-lang-btn active" data-lang="en">EN</button>
+          <button class="quiz-lang-btn" data-lang="hi">हिं</button>
+          <button class="quiz-lang-btn" data-lang="bilingual">EN+हिं</button>
+        </div>
+        <button class="quiz-theme-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="quiz-submit-btn" id="submitBtn">Submit Test</button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="quiz-sidebar">
+      <!-- Timer -->
+      <div class="quiz-timer">
+        <div class="timer-display" id="timerDisplay">60:00</div>
+        <div class="timer-label">Time remaining</div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <!-- Sections -->
+      <div id="quizSections" class="quiz-sections"></div>
+
+      <!-- Palette -->
+      <div class="palette-header">Question Palette</div>
+      <div class="palette-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--bg-muted);border-color:var(--border)"></div>Not visited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(79,70,229,0.15);border-color:var(--brand-primary)"></div>Current</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(16,185,129,0.15);border-color:var(--success)"></div>Answered</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(245,158,11,0.15);border-color:var(--warning)"></div>Flagged</div>
+      </div>
+      <div class="palette-grid" id="paletteGrid" role="listbox" aria-label="Question palette"></div>
+
+      <!-- Stats -->
+      <div class="quiz-stats" id="quizStats">
+        <div class="quiz-stat-row"><span class="lbl">Answered</span><span class="val ok">0</span></div>
+        <div class="quiz-stat-row"><span class="lbl">Not answered</span><span class="val warn">0</span></div>
+        <div class="quiz-stat-row"><span class="lbl">Flagged</span><span class="val">0</span></div>
+      </div>
+    </aside>
+
+    <!-- Main question panel -->
+    <main class="quiz-main">
+      <div class="quiz-question-wrap" id="questionWrap"></div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/submit.js"></script>
+  <script src="/assets/js/sync.js"></script>
+  <script src="/assets/js/quiz.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const params = new URLSearchParams(location.search);
+    const mockId = params.get('id') || 'cgl-2025-tier1-s1';
+    const examCode = params.get('exam') || 'cgl';
+
+    document.title = `Mock Test — ${mockId} — ExamZen`;
+
+    async function init() {
+      try {
+        const data = await EZ.quiz.load(examCode, mockId);
+
+        document.getElementById('examTitle').textContent = data.examName || examCode.toUpperCase();
+        document.getElementById('examSub').textContent = data.mockTitle || mockId;
+
+        // Language toggle
+        document.querySelectorAll('.quiz-lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.quiz-lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            EZ.quiz.setLang(btn.dataset.lang);
+            EZ.quiz.reRender();
+          });
+        });
+
+        // Submit
+        document.getElementById('submitBtn').addEventListener('click', () => {
+          EZ.quiz.showSubmit(payload => {
+            // H-1 fix: enrich payload with section breakdown before persisting
+            // so dashboard weak-sections + recommendations have real data.
+            try {
+              const mockData = window.EZ?.quiz?.data;
+              let enriched = payload;
+              if (mockData && window.EZ?.submit?.buildSectionBreakdown) {
+                const sections = EZ.submit.buildSectionBreakdown(payload, mockData);
+                if (Array.isArray(sections) && sections.length) {
+                  enriched = { ...payload, sections };
+                }
+              }
+              sessionStorage.setItem('ez_last_result', JSON.stringify(enriched));
+              if (window.EZ?.submit) EZ.submit.save(enriched);
+            } catch {}
+            EZ.quiz.clear();
+            window.location.href = `analysis.html?mockId=${mockId}&exam=${examCode}`;
+          }, null);
+        });
+
+        // Exit
+        document.getElementById('exitBtn').addEventListener('click', e => {
+          e.preventDefault();
+          EZ.quiz.showSubmit(payload => {
+            try {
+              const mockData = window.EZ?.quiz?.data;
+              let enriched = payload;
+              if (mockData && window.EZ?.submit?.buildSectionBreakdown) {
+                const sections = EZ.submit.buildSectionBreakdown(payload, mockData);
+                if (Array.isArray(sections) && sections.length) {
+                  enriched = { ...payload, sections };
+                }
+              }
+              sessionStorage.setItem('ez_last_result', JSON.stringify(enriched));
+              if (window.EZ?.submit) EZ.submit.save(enriched);
+            } catch {}
+            EZ.quiz.clear();
+            window.location.href = `exams/${examCode}/index.html`;
+          }, null);
+        });
+
+        // Reveal quiz
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('quizShell').style.display = 'grid';
+
+        EZ.quiz.start();
+
+      } catch (e) {
+        document.getElementById('loadingState').innerHTML = `
+          <div style="text-align:center;padding:var(--space-8)">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h3 style="margin-top:var(--space-4)">Failed to load mock</h3>
+            <p style="margin-top:var(--space-2);color:var(--text-secondary)">${e.message}</p>
+            <a href="exams/${examCode}/index.html" class="btn btn-primary" style="margin-top:var(--space-6);display:inline-flex">Back to exam listing</a>
+          </div>`;
+        console.error('[full-test] init error:', e);
+      }
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

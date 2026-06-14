@@ -1,0 +1,57 @@
+# ============================================================
+# ExamZen — Cloudflare Worker config
+# ============================================================
+# This is the auth proxy that sits between the browser and Supabase.
+# It signs short-lived HMAC tickets so the Supabase service-role key
+# never reaches the browser.
+#
+# Deploy:
+#   cd worker
+#   npm i -g wrangler
+#   wrangler login
+#   wrangler deploy                          # uses [env.production] by default
+#
+# Secrets (set once via CLI — never commit them):
+#   wrangler secret put SUPABASE_URL          # https://xxx.supabase.co
+#   wrangler secret put SUPABASE_ANON_KEY     # public anon JWT
+#   wrangler secret put SUPABASE_SERVICE_KEY  # service_role JWT (KEEP SECRET)
+#   wrangler secret put VAULT_SECRET          # any 32+ char random string
+#
+# After first deploy, set ALLOWED_ORIGIN via:
+#   wrangler secret put ALLOWED_ORIGIN        # your Pages URL, e.g. https://examzen.pages.dev
+#
+# Local dev (optional):
+#   wrangler dev                              # serves on http://localhost:8787
+# ============================================================
+
+name = "examzen-auth"
+main = "supabase-proxy.js"
+compatibility_date = "2024-12-01"
+
+# ---- Default (production) ----
+# Worker is exposed at https://examzen-auth.<your-cf-subdomain>.workers.dev
+# You can switch to a custom-domain route later by uncommenting the
+# `[env.production]` block at the bottom of this file.
+vars = { ALLOWED_ORIGIN = "*" }
+
+[observability]
+enabled = true
+
+# ---- Optional: production env with custom domain ----
+# If you later buy a domain (e.g. examzen.com) and add it to Cloudflare,
+# uncomment this block and replace with your real values:
+#
+# [env.production]
+# name = "examzen-auth"
+# route = { pattern = "auth.examzen.com/*", zone_name = "examzen.com" }
+# vars = { ALLOWED_ORIGIN = "https://examzen.com,https://www.examzen.com" }
+#
+# Deploy with: wrangler deploy --env production
+
+# ---- Optional: staging env ----
+#
+# [env.staging]
+# name = "examzen-auth-staging"
+# vars = { ALLOWED_ORIGIN = "https://staging.examzen.pages.dev" }
+#
+# Deploy with: wrangler deploy --env staging

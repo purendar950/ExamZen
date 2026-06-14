@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Mock Test — Tier II — ExamZen</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/quiz.css" />
+  <style>
+    /* Tier II adjustments: longer timer, larger question count */
+    .t2-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(249,115,22,0.1);
+      color: var(--brand-accent);
+      border: 1px solid rgba(249,115,22,0.2);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .t2-tiers-nav {
+      display: flex;
+      gap: var(--space-2);
+      padding: var(--space-3) 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .t2-tiers-nav::-webkit-scrollbar { display: none; }
+    .t2-tier-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--duration-fast);
+    }
+    .t2-tier-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+    .t2-tier-btn.active { background: var(--brand-primary); border-color: var(--brand-primary); color: white; }
+    .t2-tier-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+    .t2-tier-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .t2-tier-progress-fill {
+      height: 100%;
+      background: var(--brand-primary);
+      border-radius: var(--radius-full);
+      transition: width var(--duration) var(--ease-out);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-loading" id="loadingState">
+    <div class="quiz-loading-spinner"></div>
+    <p>Loading Tier II mock test…</p>
+  </div>
+
+  <div class="quiz-shell" id="quizShell" style="display:none">
+
+    <header class="quiz-topbar">
+      <div class="quiz-topbar-left">
+        <a href="#" id="exitBtn" class="quiz-exit-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Exit
+        </a>
+        <div>
+          <div class="quiz-exam-title" id="examTitle">Loading…</div>
+          <div class="quiz-exam-sub" id="examSub">—</div>
+        </div>
+        <span class="t2-header-badge" id="tierBadge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Tier II
+        </span>
+      </div>
+      <div class="quiz-topbar-right">
+        <div class="quiz-lang-toggle" role="group" aria-label="Question language">
+          <button class="quiz-lang-btn active" data-lang="en">EN</button>
+          <button class="quiz-lang-btn" data-lang="hi">हिं</button>
+          <button class="quiz-lang-btn" data-lang="bilingual">EN+हिं</button>
+        </div>
+        <button class="quiz-theme-btn" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="quiz-submit-btn" id="submitBtn">Submit Test</button>
+      </div>
+    </header>
+
+    <aside class="quiz-sidebar">
+      <div class="quiz-timer">
+        <div class="timer-display" id="timerDisplay">120:00</div>
+        <div class="timer-label">Time remaining</div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <!-- Tier selector for T2 (multi-tier exam) -->
+      <div id="tierSelector" class="t2-tiers-nav" style="display:none"></div>
+
+      <div id="quizSections" class="quiz-sections"></div>
+
+      <div class="palette-header">Question Palette</div>
+      <div class="palette-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--bg-muted);border-color:var(--border)"></div>Not visited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(79,70,229,0.15);border-color:var(--brand-primary)"></div>Current</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(16,185,129,0.15);border-color:var(--success)"></div>Answered</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(245,158,11,0.15);border-color:var(--warning)"></div>Flagged</div>
+      </div>
+      <div class="palette-grid" id="paletteGrid" role="listbox" aria-label="Question palette"></div>
+
+      <div class="quiz-stats" id="quizStats">
+        <div class="quiz-stat-row"><span class="lbl">Answered</span><span class="val ok">0</span></div>
+        <div class="quiz-stat-row"><span class="lbl">Not answered</span><span class="val warn">0</span></div>
+        <div class="quiz-stat-row"><span class="lbl">Flagged</span><span class="val">0</span></div>
+      </div>
+    </aside>
+
+    <main class="quiz-main">
+      <div class="t2-tier-progress" id="tierProgress" style="display:none">
+        <span id="tierProgressLabel">Section progress</span>
+        <div class="t2-tier-progress-bar">
+          <div class="t2-tier-progress-fill" id="tierProgressFill" style="width:0%"></div>
+        </div>
+        <span id="tierProgressPct" style="font-weight:700;color:var(--brand-primary);font-family:var(--font-mono)">0%</span>
+      </div>
+      <div class="quiz-question-wrap" id="questionWrap"></div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/submit.js"></script>
+  <script src="/assets/js/sync.js"></script>
+  <script src="/assets/js/quiz.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const params = new URLSearchParams(location.search);
+    const mockId = params.get('id') || 'cgl-2025-tier2-s1';
+    const examCode = params.get('exam') || 'cgl';
+
+    document.title = `Tier II Mock Test — ${mockId} — ExamZen`;
+
+    async function init() {
+      try {
+        const data = await EZ.quiz.load(examCode, mockId);
+
+        document.getElementById('examTitle').textContent = data.examName || examCode.toUpperCase();
+        document.getElementById('examSub').textContent = data.mockTitle || mockId;
+
+        // Tier selector if multiple tiers
+        const sections = data.sections || [];
+        if (sections.length > 1) {
+          const tierSel = document.getElementById('tierSelector');
+          tierSel.style.display = 'flex';
+          tierSel.innerHTML = sections.map(sec =>
+            `<button class="t2-tier-btn${sec.id === sections[0].id ? ' active' : ''}" data-tier="${sec.id}">${sec.label}</button>`
+          ).join('');
+          tierSel.querySelectorAll('.t2-tier-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              tierSel.querySelectorAll('.t2-tier-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              // Jump to first question in this tier
+              const idx = EZ.quiz.getFirstInSection(btn.dataset.tier);
+              if (idx !== -1) {
+                window.EZ.quiz.goTo(idx);
+                window.EZ.quiz.reRender();
+                window.EZ.quiz.refreshSidebar();
+              }
+            });
+          });
+        }
+
+        // Language
+        document.querySelectorAll('.quiz-lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.quiz-lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            EZ.quiz.setLang(btn.dataset.lang);
+            EZ.quiz.reRender();
+          });
+        });
+
+        // Submit
+        document.getElementById('submitBtn').addEventListener('click', () => {
+          EZ.quiz.showSubmit(payload => {
+            // H-1 fix: enrich payload with section breakdown before persisting
+            // so dashboard weak-sections + recommendations have real data.
+            try {
+              const mockData = window.EZ?.quiz?.data;
+              let enriched = payload;
+              if (mockData && window.EZ?.submit?.buildSectionBreakdown) {
+                const sections = EZ.submit.buildSectionBreakdown(payload, mockData);
+                if (Array.isArray(sections) && sections.length) {
+                  enriched = { ...payload, sections };
+                }
+              }
+              sessionStorage.setItem('ez_last_result', JSON.stringify(enriched));
+              if (window.EZ?.submit) EZ.submit.save(enriched);
+            } catch {}
+            EZ.quiz.clear();
+            window.location.href = `analysis.html?mockId=${mockId}&exam=${examCode}&tier=t2`;
+          }, null);
+        });
+
+        // Exit
+        document.getElementById('exitBtn').addEventListener('click', e => {
+          e.preventDefault();
+          EZ.quiz.showSubmit(payload => {
+            // H-1 fix: same enrichment for the early-exit path
+            try {
+              const mockData = window.EZ?.quiz?.data;
+              let enriched = payload;
+              if (mockData && window.EZ?.submit?.buildSectionBreakdown) {
+                const sections = EZ.submit.buildSectionBreakdown(payload, mockData);
+                if (Array.isArray(sections) && sections.length) {
+                  enriched = { ...payload, sections };
+                }
+              }
+              sessionStorage.setItem('ez_last_result', JSON.stringify(enriched));
+              if (window.EZ?.submit) EZ.submit.save(enriched);
+            } catch {}
+            EZ.quiz.clear();
+            window.location.href = `exams/${examCode}/index.html`;
+          }, null);
+        });
+
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('quizShell').style.display = 'grid';
+
+        EZ.quiz.start();
+
+      } catch (e) {
+        document.getElementById('loadingState').innerHTML = `
+          <div style="text-align:center;padding:var(--space-8)">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h3 style="margin-top:var(--space-4)">Failed to load mock</h3>
+            <p style="margin-top:var(--space-2);color:var(--text-secondary)">${e.message}</p>
+            <a href="exams/${examCode}/index.html" class="btn btn-primary" style="margin-top:var(--space-6);display:inline-flex">Back to exam listing</a>
+          </div>`;
+        console.error('[test-t2] init error:', e);
+      }
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

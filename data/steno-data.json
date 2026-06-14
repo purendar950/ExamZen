@@ -1,0 +1,39 @@
+{
+  "exam": "SSC Steno",
+  "examCode": "steno",
+  "fullName": "Staff Selection Commission Stenographer Grade 'C' & 'D' Examination",
+  "tiers": [
+    {
+      "id": "cbe",
+      "label": "Computer Based Examination (CBE)",
+      "description": "Objective Multiple Choice — General Intelligence & Reasoning, General Awareness, English Language & Comprehension",
+      "duration": 120,
+      "questions": 200,
+      "maxScore": 200,
+      "negativeMarking": 0.25,
+      "sections": [
+        { "id": "reasoning", "label": "General Intelligence & Reasoning", "questions": 50, "icon": "brain" },
+        { "id": "ga", "label": "General Awareness", "questions": 50, "icon": "globe" },
+        { "id": "english", "label": "English Language & Comprehension", "questions": 100, "icon": "book-open" }
+      ]
+    },
+    {
+      "id": "skill",
+      "label": "Skill Test (Stenography)",
+      "description": "Dictation and transcription — qualifying in nature. 10 minutes dictation at varying speeds.",
+      "duration": 0,
+      "questions": 0,
+      "maxScore": 0,
+      "negativeMarking": 0,
+      "sections": []
+    }
+  ],
+  "years": [
+    { "year": 2024, "shifts": 1, "mocks": 1, "premium": false },
+    { "year": 2022, "shifts": 1, "mocks": 0, "premium": true }
+  ],
+  "totalMocks": 1,
+  "isPremium": false,
+  "lastUpdated": "2025-02-01",
+  "tagline": "Grade 'C' (100 wpm) & 'D' (80 wpm) — 200 MCQs in 2 hours before the skill test."
+}

@@ -1,0 +1,40 @@
+{
+  "exam": "SSC Subject-wise",
+  "examCode": "ssc-sub",
+  "fullName": "SSC Subject-wise / Topic-wise Practice Tests",
+  "tiers": [
+    {
+      "id": "all",
+      "label": "All Subjects",
+      "description": "Practice by topic across all SSC exams — GA, Math, Reasoning, English, Current Affairs",
+      "duration": 30,
+      "questions": 25,
+      "maxScore": 50,
+      "negativeMarking": 0.5,
+      "sections": []
+    }
+  ],
+  "subjects": [
+    { "id": "ga-polity", "label": "Indian Polity", "tests": 12, "icon": "landmark", "color": "#4f46e5" },
+    { "id": "ga-history", "label": "History", "tests": 10, "icon": "book", "color": "#f97316" },
+    { "id": "ga-geography", "label": "Geography", "tests": 8, "icon": "globe", "color": "#10b981" },
+    { "id": "ga-economics", "label": "Economics & Finance", "tests": 6, "icon": "trending-up", "color": "#f59e0b" },
+    { "id": "ga-science", "label": "Science (Physics, Chemistry, Bio)", "tests": 15, "icon": "flask", "color": "#0ea5e9" },
+    { "id": "ga-current", "label": "Current Affairs", "tests": 10, "icon": "zap", "color": "#ec4899" },
+    { "id": "math-arithmetic", "label": "Arithmetic", "tests": 20, "icon": "calculator", "color": "#8b5cf6" },
+    { "id": "math-advance", "label": "Advanced Math", "tests": 15, "icon": "function", "color": "#06b6d4" },
+    { "id": "reasoning-verbal", "label": "Verbal Reasoning", "tests": 12, "icon": "message-square", "color": "#f43f5e" },
+    { "id": "reasoning-nonverb", "label": "Non-Verbal Reasoning", "tests": 10, "icon": "image", "color": "#14b8a6" },
+    { "id": "english-vocab", "label": "Vocabulary", "tests": 15, "icon": "type", "color": "#a855f7" },
+    { "id": "english-grammar", "label": "Grammar & Usage", "tests": 12, "icon": "edit-3", "color": "#3b82f6" },
+    { "id": "english-comprehension", "label": "Reading Comprehension", "tests": 8, "icon": "file-text", "color": "#f97316" },
+    { "id": "english-error", "label": "Error Detection", "tests": 10, "icon": "alert-circle", "color": "#ef4444" },
+    { "id": "english-para", "label": "Para Jumbles & Cloze", "tests": 8, "icon": "shuffle", "color": "#22c55e" }
+  ],
+  "years": [],
+  "totalMocks": 180,
+  "totalTopics": 15,
+  "isPremium": false,
+  "lastUpdated": "2025-06-10",
+  "tagline": "180+ topic-wise tests across 15 subjects — the fastest way to identify and close your gaps."
+}

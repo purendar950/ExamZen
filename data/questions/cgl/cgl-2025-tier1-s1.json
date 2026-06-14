@@ -1,0 +1,397 @@
+{
+  "mockId": "cgl-2025-tier1-s1",
+  "examCode": "cgl",
+  "examName": "SSC CGL",
+  "mockTitle": "Tier I · 18 Sep 2025 · Shift 1",
+  "duration": 60,
+  "sections": [
+    {
+      "id": "reasoning",
+      "label": "General Intelligence & Reasoning",
+      "duration": 60,
+      "questions": [
+        {
+          "id": "q1",
+          "sectionId": "reasoning",
+          "sectionLabel": "General Intelligence & Reasoning",
+          "text": "If A : B = 3 : 4 and B : C = 5 : 7, what is A : C?",
+          "textHi": "यदि A : B = 3 : 4 और B : C = 5 : 7 है, तो A : C क्या है?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "15 : 28"
+            },
+            {
+              "key": "B",
+              "text": "15 : 24",
+              "correct": true
+            },
+            {
+              "key": "C",
+              "text": "12 : 35"
+            },
+            {
+              "key": "D",
+              "text": "20 : 21"
+            }
+          ],
+          "correctOption": "B"
+        },
+        {
+          "id": "q2",
+          "sectionId": "reasoning",
+          "sectionLabel": "General Intelligence & Reasoning",
+          "text": "Find the missing number: 2, 6, 12, 20, 30, ?",
+          "textHi": "लुप्त संख्या ज्ञात कीजिए: 2, 6, 12, 20, 30, ?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "40"
+            },
+            {
+              "key": "B",
+              "text": "42"
+            },
+            {
+              "key": "C",
+              "text": "44"
+            },
+            {
+              "key": "D",
+              "text": "38",
+              "correct": true
+            }
+          ],
+          "correctOption": "D"
+        },
+        {
+          "id": "q3",
+          "sectionId": "reasoning",
+          "sectionLabel": "General Intelligence & Reasoning",
+          "text": "Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the woman related to the man?",
+          "textHi": "एक आदमी की ओर इशारा करते हुए, एक महिला ने कहा, 'उसकी माँ मेरी माँ की इकलौती बेटी है।' महिला उस आदमी से कैसे संबंधित है?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Mother"
+            },
+            {
+              "key": "B",
+              "text": "Grandmother"
+            },
+            {
+              "key": "C",
+              "text": "Sister",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "Aunt"
+            }
+          ],
+          "correctOption": "C"
+        },
+        {
+          "id": "q4",
+          "sectionId": "reasoning",
+          "sectionLabel": "General Intelligence & Reasoning",
+          "text": "Which word does NOT belong: Apple, Mango, Carrot, Banana?",
+          "textHi": "कौन सा शब्द समूह से संबंधित नहीं है: सेब, आम, गाजर, केला?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Apple"
+            },
+            {
+              "key": "B",
+              "text": "Mango"
+            },
+            {
+              "key": "C",
+              "text": "Carrot",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "Banana"
+            }
+          ],
+          "correctOption": "C"
+        },
+        {
+          "id": "q5",
+          "sectionId": "reasoning",
+          "sectionLabel": "General Intelligence & Reasoning",
+          "text": "Complete the analogy: Book : Pages :: Tree : ?",
+          "textHi": "समानता पूरी करें: पुस्तक : पृष्ठ :: वृक्ष : ?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Forest"
+            },
+            {
+              "key": "B",
+              "text": "Leaves",
+              "correct": true
+            },
+            {
+              "key": "C",
+              "text": "Root"
+            },
+            {
+              "key": "D",
+              "text": "Garden"
+            }
+          ],
+          "correctOption": "B"
+        }
+      ]
+    },
+    {
+      "id": "ga",
+      "label": "General Awareness",
+      "duration": 60,
+      "questions": [
+        {
+          "id": "q6",
+          "sectionId": "ga",
+          "sectionLabel": "General Awareness",
+          "text": "Who was the first Prime Minister of India?",
+          "textHi": "भारत के प्रथम प्रधानमंत्री कौन थे?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Mahatma Gandhi"
+            },
+            {
+              "key": "B",
+              "text": "Jawaharlal Nehru",
+              "correct": true
+            },
+            {
+              "key": "C",
+              "text": "Sardar Patel"
+            },
+            {
+              "key": "D",
+              "text": "B.R. Ambedkar"
+            }
+          ],
+          "correctOption": "B"
+        },
+        {
+          "id": "q7",
+          "sectionId": "ga",
+          "sectionLabel": "General Awareness",
+          "text": "The Indian Constitution was adopted on which date?",
+          "textHi": "भारतीय संविधान किस तिथि को अपनाया गया था?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "26 January 1950",
+              "correct": true
+            },
+            {
+              "key": "B",
+              "text": "15 August 1947"
+            },
+            {
+              "key": "C",
+              "text": "26 November 1949"
+            },
+            {
+              "key": "D",
+              "text": "2 October 1947"
+            }
+          ],
+          "correctOption": "A"
+        },
+        {
+          "id": "q8",
+          "sectionId": "ga",
+          "sectionLabel": "General Awareness",
+          "text": "Which river is known as the 'Sorrow of Bengal'?",
+          "textHi": "किस नदी को 'बंगाल का शोक' कहा जाता है?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Ganga"
+            },
+            {
+              "key": "B",
+              "text": "Brahmaputra"
+            },
+            {
+              "key": "C",
+              "text": "Damodar",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "Mahanadi"
+            }
+          ],
+          "correctOption": "C"
+        }
+      ]
+    },
+    {
+      "id": "quant",
+      "label": "Quantitative Aptitude",
+      "duration": 60,
+      "questions": [
+        {
+          "id": "q9",
+          "sectionId": "quant",
+          "sectionLabel": "Quantitative Aptitude",
+          "text": "If the average of 5 consecutive numbers is 31, what is the largest number?",
+          "textHi": "यदि 5 क्रमागत संख्याओं का औसत 31 है, तो सबसे बड़ी संख्या क्या है?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "31"
+            },
+            {
+              "key": "B",
+              "text": "32"
+            },
+            {
+              "key": "C",
+              "text": "33",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "34"
+            }
+          ],
+          "correctOption": "C"
+        },
+        {
+          "id": "q10",
+          "sectionId": "quant",
+          "sectionLabel": "Quantitative Aptitude",
+          "text": "A train 100 m long passes a platform 150 m long in 10 seconds. What is its speed (in km/h)?",
+          "textHi": "एक 100 मी लंबी ट्रेन 150 मी लंबे प्लेटफॉर्म को 10 सेकंड में पार करती है। इसकी गति (km/h में) क्या है?",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "54 km/h"
+            },
+            {
+              "key": "B",
+              "text": "72 km/h"
+            },
+            {
+              "key": "C",
+              "text": "90 km/h",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "36 km/h"
+            }
+          ],
+          "correctOption": "C"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "label": "English Comprehension",
+      "duration": 60,
+      "questions": [
+        {
+          "id": "q11",
+          "sectionId": "english",
+          "sectionLabel": "English Comprehension",
+          "text": "Choose the correct synonym of 'Ephemeral'.",
+          "textHi": "Ephemeral का सही पर्यायवाची चुनें।",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "Permanent"
+            },
+            {
+              "key": "B",
+              "text": "Temporary",
+              "correct": true
+            },
+            {
+              "key": "C",
+              "text": "Eternal"
+            },
+            {
+              "key": "D",
+              "text": "Stable"
+            }
+          ],
+          "correctOption": "B"
+        },
+        {
+          "id": "q12",
+          "sectionId": "english",
+          "sectionLabel": "English Comprehension",
+          "text": "Fill in the blank: She ______ her keys at home yesterday.",
+          "textHi": "रिक्त स्थान भरें: कल उसने अपनी चाबियाँ घर पर ______।",
+          "hasBilingual": true,
+          "marks": 2,
+          "negativeMarks": 0.5,
+          "options": [
+            {
+              "key": "A",
+              "text": "leave"
+            },
+            {
+              "key": "B",
+              "text": "leaves"
+            },
+            {
+              "key": "C",
+              "text": "left",
+              "correct": true
+            },
+            {
+              "key": "D",
+              "text": "leaving"
+            }
+          ],
+          "correctOption": "C"
+        }
+      ]
+    }
+  ]
+}

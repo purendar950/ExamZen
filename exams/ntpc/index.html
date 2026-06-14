@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title> — ExamZen</title>
+  <meta name="description" content="Practice  NTPC previous year mocks & II previous year mocks. Real exam interface, bilingual, section-wise timer. Free to start." />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/exam.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="ExamZen home">
+        <div class="brand-logo" aria-hidden="true">E</div>
+        <div class="brand-text"><span>ExamZen</span></div>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="/#exams" class="nav-link" role="menuitem">Exams</a>
+        <a href="/#features" class="nav-link" role="menuitem">Features</a>
+        <a href="/#pricing" class="nav-link" role="menuitem">Pricing</a>
+      </div>
+      <div class="nav-actions" data-nav-actions>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="/login.html" class="btn btn-ghost btn-sm">Log in</a>
+        <a href="/login.html?signup=1" class="btn btn-primary btn-sm">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- EXAM HERO -->
+  <header class="exam-hero">
+    <div class="container">
+      <a href="/" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All exams
+      </a>
+      <div class="exam-hero-inner">
+        <div class="exam-hero-icon" style="background: linear-gradient(135deg, rgba(236,72,153,0.12), rgba(244,63,94,0.12)); color: #ec4899;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="exam-hero-info">
+          <div class="exam-hero-eyebrow">SSC Graduate Level</div>
+          <h1></h1>
+          <p class="exam-hero-tagline">Practice  NTPC &amp; II previous year mocks — exact interface, bilingual questions, section timer.</p>
+          <div class="exam-hero-meta" id="heroMeta">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="exam-hero-actions">
+          <a href="/dashboard.html" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Start a mock
+          </a>
+          <a href="/#how-it-works" class="btn btn-secondary">How it works</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="section">
+    <div class="container">
+      <div class="exam-layout">
+
+        <!-- Left: filters + list -->
+        <div class="exam-main">
+          <!-- Stats bar -->
+          <div class="stats-bar" id="statsBar">
+            <div class="stats-bar-item">
+              <span class="stats-num" id="totalMocks">—</span>
+              <span class="stats-lbl">Mocks</span>
+            </div>
+            <div class="stats-bar-item">
+              <span class="stats-num" id="totalFree">—</span>
+              <span class="stats-lbl">Free</span>
+            </div>
+            <div class="stats-bar-item">
+              <span class="stats-num" id="totalPremium">—</span>
+              <span class="stats-lbl">Premium</span>
+            </div>
+          </div>
+
+          <!-- Tier tabs -->
+          <div class="tier-tabs" id="tierTabs" role="tablist">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Filter bar -->
+          <div class="filter-bar">
+            <span class="filter-label">Filter</span>
+            <select class="filter-select" id="yearFilter" aria-label="Filter by year">
+              <option value="">All years</option>
+            </select>
+            <select class="filter-select" id="shiftFilter" aria-label="Filter by shift">
+              <option value="">All shifts</option>
+            </select>
+            <div class="filter-search">
+              <svg class="filter-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" placeholder="Search mocks…" aria-label="Search mocks" />
+            </div>
+            <button class="filter-clear" id="clearFilters" aria-label="Clear all filters">Clear</button>
+          </div>
+
+          <!-- Mock list -->
+          <div class="mock-list" id="mockList" role="list">
+            <div class="mock-skeleton">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: sidebar -->
+        <aside class="exam-sidebar">
+          <!-- Exam info card -->
+          <div class="exam-info-card" id="examInfoCard">
+            <div class="exam-info-card-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Exam details
+            </div>
+            <div class="exam-info-card-body" id="examInfoBody">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Sections card -->
+          <div class="exam-info-card" id="sectionsCard">
+            <div class="exam-info-card-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Sections
+            </div>
+            <div class="exam-info-card-body">
+              <div class="section-list" id="sectionList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2025 ExamZen.</div>
+        <div>Made for 🇮🇳</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/exam-engine.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const EXAM = 'ntpc';
+    const mockList = document.getElementById('mockList');
+    const yearFilter = document.getElementById('yearFilter');
+    const shiftFilter = document.getElementById('shiftFilter');
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearFilters');
+    const tierTabs = document.getElementById('tierTabs');
+    let activeTier = null;
+
+    async function init() {
+      try {
+        const exam = await EZ.exam.init(EXAM);
+
+        // Hero meta
+        document.getElementById('heroMeta').innerHTML = `
+          <span class="exam-meta-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            ${exam.totalMocks} mocks
+          </span>
+          <span class="exam-meta-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+             min
+          </span>
+          <span class="exam-meta-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            −/wrong
+          </span>
+          <span class="exam-meta-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Updated ${exam.lastUpdated}
+          </span>`;
+
+        // Update page title
+        document.title = `${exam.exam} Mock Tests — ExamZen`;
+
+        // Tier tabs
+        renderTierTabs(exam);
+
+        // Populate filter dropdowns
+        const years = EZ.exam.getYears();
+        years.forEach(y => yearFilter.appendChild(new Option(y, y)));
+        EZ.exam.getShifts().forEach(s => shiftFilter.add(new Option(`Shift ${s}`, String(s))));
+
+        // Sidebar exam info
+        renderExamInfo(exam);
+
+        // Default: select first tier
+        const tiers = EZ.exam.getTiers();
+        if (tiers.length) selectTier(tiers[0].id, exam);
+
+        // Stats
+        updateStats();
+      } catch (e) {
+        mockList.innerHTML = `
+          <div class="exam-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h3>Failed to load exam data</h3>
+            <p>Check your internet connection and refresh the page.</p>
+          </div>`;
+        console.error('[CGL] init error:', e);
+      }
+    }
+
+    function renderTierTabs(exam) {
+      const tiers = EZ.exam.getTiers();
+      if (!tiers.length) { tierTabs.style.display = 'none'; return; }
+      tierTabs.innerHTML = tiers.map(t => `
+        <button class="tier-tab${activeTier === t.id ? ' active' : ''}" data-tier="${t.id}" role="tab" aria-selected="${activeTier === t.id}">
+          ${t.label}
+        </button>`).join('');
+      tierTabs.querySelectorAll('.tier-tab').forEach(tab => {
+        tab.addEventListener('click', () => selectTier(tab.dataset.tier, exam));
+      });
+    }
+
+    function selectTier(tierId, exam) {
+      activeTier = tierId;
+      EZ.exam.setFilter('tier', tierId);
+      // Update tab states
+      tierTabs.querySelectorAll('.tier-tab').forEach(t => {
+        const isActive = t.dataset.tier === tierId;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive);
+      });
+      // Render section list for this tier
+      const tier = (exam.tiers || []).find(t => t.id === tierId);
+      if (tier) renderSections(tier.sections || []);
+      // Re-render list
+      renderList();
+      updateStats();
+    }
+
+    function renderSections(sections) {
+      const list = document.getElementById('sectionList');
+      if (!sections.length) { list.innerHTML = '<p style="font-size:0.875rem;color:var(--text-muted)">No section breakdown available.</p>'; return; }
+      list.innerHTML = sections.map(s => `
+        <div class="section-item">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+              ${EZ.exam._iconPath ? EZ.exam._iconPath(s.icon) : ''}
+            </svg>
+          </div>
+          <div class="section-info">
+            <div class="section-name">${s.label}</div>
+            <div class="section-q">${s.questions} questions</div>
+          </div>
+          <div class="section-count">${s.questions}</div>
+        </div>`).join('');
+    }
+
+    function renderExamInfo(exam) {
+      const body = document.getElementById('examInfoBody');
+      body.innerHTML = `
+        <div class="exam-info-item"><span class="label">Total mocks</span><span class="value">${exam.totalMocks}</span></div>
+        <div class="exam-info-item"><span class="label">Tier I duration</span><span class="value">${exam.tiers[0]?.duration || '—'} min</span></div>
+        <div class="exam-info-item"><span class="label">Questions (T1)</span><span class="value">${exam.tiers[0]?.questions || '—'}</span></div>
+        <div class="exam-info-item"><span class="label">Max score (T1)</span><span class="value">${exam.tiers[0]?.maxScore || '—'}</span></div>
+        <div class="exam-info-item"><span class="label">Negative marking</span><span class="value">−${exam.tiers[0]?.negativeMarking || '—'}/wrong</span></div>
+        <div class="exam-info-item"><span class="label">Language</span><span class="value">Bilingual EN/HI</span></div>
+        <div class="exam-info-item"><span class="label">Last updated</span><span class="value">${exam.lastUpdated}</span></div>`;
+    }
+
+    function renderList() {
+      const mocks = EZ.exam.getMocks();
+      EZ.exam.renderCards(mockList, mocks, EZ.auth.user);
+    }
+
+    function updateStats() {
+      const all = EZ.exam.getAllMocks();
+      const filtered = EZ.exam.getMocks();
+      const user = EZ.auth.user;
+      const accessible = filtered.filter(m => EZ.exam.canAccess(m, user));
+      document.getElementById('totalMocks').textContent = accessible.length;
+      document.getElementById('totalFree').textContent = accessible.filter(m => !m.premium).length;
+      document.getElementById('totalPremium').textContent = accessible.filter(m => m.premium).length;
+    }
+
+    // Filter event listeners
+    yearFilter.addEventListener('change', () => {
+      EZ.exam.setFilter('year', yearFilter.value ? parseInt(yearFilter.value) : null);
+      renderList();
+      updateStats();
+    });
+    shiftFilter.addEventListener('change', () => {
+      EZ.exam.setFilter('shift', shiftFilter.value ? parseInt(shiftFilter.value) : null);
+      renderList();
+      updateStats();
+    });
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        EZ.exam.setFilter('search', searchInput.value.trim());
+        renderList();
+        updateStats();
+      }, 250);
+    });
+    clearBtn.addEventListener('click', () => {
+      yearFilter.value = '';
+      shiftFilter.value = '';
+      searchInput.value = '';
+      EZ.exam.clearFilters();
+      if (activeTier) EZ.exam.setFilter('tier', activeTier);
+      renderList();
+      updateStats();
+    });
+
+    // Re-render on auth state change
+    if (window.EZ?.auth) {
+      EZ.auth.onChange(evt => {
+        if (['login','logout','restore','update'].includes(evt.type)) {
+          renderList();
+          updateStats();
+        }
+      });
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

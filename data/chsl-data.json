@@ -1,0 +1,42 @@
+{
+  "exam": "SSC CHSL",
+  "examCode": "chsl",
+  "fullName": "Staff Selection Commission Combined Higher Secondary Level Examination",
+  "tiers": [
+    {
+      "id": "tier1",
+      "label": "Tier I (Computer Based)",
+      "description": "Objective Multiple Choice — General Intelligence, English, Quantitative Aptitude, General Awareness",
+      "duration": 60,
+      "questions": 100,
+      "maxScore": 200,
+      "negativeMarking": 0.5,
+      "sections": [
+        { "id": "reasoning", "label": "General Intelligence", "questions": 25, "icon": "brain" },
+        { "id": "english", "label": "English", "questions": 25, "icon": "book-open" },
+        { "id": "quant", "label": "Quantitative Aptitude", "questions": 25, "icon": "calculator" },
+        { "id": "ga", "label": "General Awareness", "questions": 25, "icon": "globe" }
+      ]
+    },
+    {
+      "id": "tier2",
+      "label": "Tier II (Descriptive)",
+      "description": "Short Essays and Letters — English or Hindi, 100 marks, 60 minutes",
+      "duration": 60,
+      "type": "descriptive",
+      "questions": 0,
+      "maxScore": 100,
+      "negativeMarking": 0,
+      "sections": []
+    }
+  ],
+  "years": [
+    { "year": 2024, "shifts": 2, "mocks": 32, "premium": false },
+    { "year": 2023, "shifts": 2, "mocks": 19, "premium": false },
+    { "year": 2022, "shifts": 2, "mocks": 0, "premium": true }
+  ],
+  "totalMocks": 51,
+  "isPremium": false,
+  "lastUpdated": "2025-05-15",
+  "tagline": "For 10+2 pass candidates — 4 sections, 100 questions, 60 minutes."
+}
